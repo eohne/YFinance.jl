@@ -48,8 +48,10 @@ end
     @testset "Fundamental Data" begin
         sleep(2)
         ta = get_Fundamental("AAPL","income_statement","annual",Dates.today() - Year(5),Dates.today())
-        @test in("InterestExpense",keys(ta))
-        @test length(ta["InterestExpense"]) >= 3
+        # (Apple's InterestExpense ends at FY2023). Every income statement has NetIncome.
+        @test !isempty(ta["timestamp"])
+        @test in("NetIncome",keys(ta))
+        @test !isempty(ta["NetIncome"])
     end
     @testset "Get Options" begin
         sleep(2)

@@ -1,3 +1,16 @@
+!!! info "v0.1.16"
+    ## Compat
+    * Increase compat for OrderedCollections.jl to include v2
+    ## Tests
+    * The `get_Fundamental` test no longer relies on Apple reporting `InterestExpense` as a separate line item, which it stopped doing after FY2023. It now checks `NetIncome` instead.
+
+!!! info "v0.1.15"
+    ## Compat
+    * Increase compat for HTTP.jl to include v2 ([#37](https://github.com/eohne/YFinance.jl/issues/37), [#38](https://github.com/eohne/YFinance.jl/pull/38))
+    ## Bug Fix
+    * `get_prices`, `get_splits` and `get_dividends` now catch `HTTP.StatusError` instead of the internal `HTTP.ExceptionRequest.StatusError`, which no longer exists in HTTP.jl v2. Before this fix, their error handling didn't work on v2.
+    * Note: on HTTP.jl v2, the `readtimeout` keyword used by `get_prices` still works but emits a deprecation warning. It was kept so the package continues to support HTTP.jl v1.
+
 !!! info "v0.1.14"
     ## Bug Fix
     * `get_all_symbols` no longer uses dumbstockapi.com, which has gone offline. It now reads the official Nasdaq Trader symbol directory (`nasdaqtrader.com/dynamic/SymDir`) instead.
